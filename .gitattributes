@@ -1,0 +1,6 @@
+# 줄바꿈을 LF로 통일해 Windows와 CI(Linux)에서 검사 결과가 같게 한다
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary

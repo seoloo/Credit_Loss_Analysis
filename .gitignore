@@ -1,0 +1,30 @@
+# 원본 · 가공 데이터 (이용 조건상 레포에 포함하지 않음)
+data/raw/
+data/processed/
+data/**/*.csv
+data/**/*.xlsx
+data/**/*.xls
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.ruff_cache/
+
+# 환경 · 비밀
+.env
+.env.*
+
+# Claude Code 개인 설정 (공유 설정은 .claude/settings.json)
+.claude/settings.local.json
+
+# OS · 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
