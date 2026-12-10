@@ -1,0 +1,41 @@
+# 커밋할 때마다 자동으로 도는 검사. 사람, Claude Code, Codex 모두에게 똑같이 적용된다.
+# 설치: docs/harness.md 참고 (첫 커밋 뒤에 pre-commit install)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch      # main에 직접 커밋 금지. 브랜치에서 작업하고 PR로 병합
+        args: [--branch, main]
+      - id: check-added-large-files  # 2MB가 넘는 파일 차단
+        args: [--maxkb=2048]
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+
+  - repo: https://github.com/gitleaks/gitleaks  # 비밀값(API 키, 토큰) 커밋 차단
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/sqlfluff/sqlfluff  # SQL 문법과 스타일 검사. 설정은 .sqlfluff
+    rev: 4.6.0
+    hooks:
+      - id: sqlfluff-lint
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit  # Python 문법과 포맷 검사
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: forbid-data-files
+        name: 데이터 파일 커밋 금지
+        language: fail
+        entry: "원본이나 가공 데이터는 커밋하지 않습니다. 받는 방법은 data/README.md에 적으세요."
+        files: '^data/(raw|processed)/|^data/.*\.(csv|xlsx|xls)$|\.(parquet|duckdb|duckdb\.wal|sqlite|db)$'
