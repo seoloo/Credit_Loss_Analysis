@@ -101,7 +101,7 @@ Credit_Loss_Analysis/
 │   ├── decisions/            # 의사결정 기록 (NNNN-*.md)
 │   ├── worklog/              # 작업일지 (YYYY-MM.md)
 │   └── retro/                # 단계별 회고
-├── sql/                      # 지표 계산 쿼리 (DuckDB)
+├── sql/                      # 지표 계산 쿼리 (PostgreSQL)
 ├── notebooks/                # 분석 노트북
 ├── report/                   # 분석 보고서
 ├── data/                     # 내려받는 방법만 포함 (원본은 커밋하지 않음)
@@ -125,7 +125,7 @@ Credit_Loss_Analysis/
 
 ## 사용 기술
 
-SQL (DuckDB) · Python (pandas) · scipy · statsmodels · scikit-learn · LightGBM · matplotlib
+SQL (PostgreSQL) · Python (pandas) · scipy · statsmodels · scikit-learn · LightGBM · matplotlib
 
 ## 데이터
 
