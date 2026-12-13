@@ -30,4 +30,4 @@
 | `raw/part2/` | 2부 신용공여 · 증시자금 통계 | 금융투자협회 종합통계(FreeSIS) | (기입 예정) |
 | `processed/` | 정리한 중간 결과 | 이 레포의 쿼리 · 노트북으로 생성 | - |
 
-`raw/`, `processed/`, DuckDB 파일은 `.gitignore`로 커밋에서 제외됨.
+`raw/`, `processed/`와 데이터 파일(csv, xlsx, parquet)은 `.gitignore`로 커밋에서 제외됨.
