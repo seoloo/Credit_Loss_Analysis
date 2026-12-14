@@ -9,7 +9,7 @@ AI 에이전트와 사람이 같은 규칙 안에서 일하도록 만든 장치�
 | 커밋 전 검사 | `.pre-commit-config.yaml`, `.sqlfluff` | `main` 직접 커밋, 큰 파일, 데이터 파일, 비밀값 차단. SQL · Python 검사 | 사람, 모든 에이전트 |
 | 원격 검사 | `.github/workflows/checks.yml` | PR마다 커밋 전 검사를 다시 돌리고, 커밋 기록 전체의 비밀값과 문서 링크를 검사 | 모두 |
 | 원격 보호 | GitHub ruleset (아래 4단계) | `main`에는 PR로만 병합, 검사 통과 필수, 강제 푸시 금지 | 모두 |
-| 리뷰 | Codex 연결 (아래 5단계) | PR 리뷰. `AGENTS.md`의 Review guidelines를 따름 | Codex |
+| 리뷰 | Claude Code, Codex 연결 (아래 5단계) | 필요할 때 PR 리뷰. `AGENTS.md`의 Review guidelines를 따름 | Claude Code, Codex |
 
 ## 처음 설치 (한 번만)
 
@@ -71,7 +71,7 @@ Claude Code 권한은 `.claude/settings.json`이 레포에 있으므로 따로 �
 1. 이슈를 만들고 브랜치를 만든다(`git switch -c sql/7-default-rate-by-segment`).
 2. 작업한다. 에이전트는 커밋하지 않고, 끝나면 커밋할 파일 목록과 메시지 초안을 준다.
 3. 내가 커밋한다. pre-commit이 막거나 파일을 고치면 확인하고 다시 커밋한다.
-4. 내가 푸시하고 PR을 연다. CI와 Codex 리뷰를 확인한다.
+4. 내가 푸시하고 PR을 연다. CI를 확인하고, 결과 숫자가 있는 PR이면 AI 리뷰(Claude Code나 Codex)를 받는다.
 5. 내가 병합한다.
 
 ## 하네스 시험
