@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pre-commit
-      # no-commit-to-branch는 로컬 전용, gitleaks는 아래 job에서 커밋 기록 전체를 검사
+      # gitleaks는 아래 job에서 커밋 기록 전체를 검사
       - run: pre-commit run --all-files --show-diff-on-failure
         env:
-          SKIP: no-commit-to-branch,gitleaks
+          SKIP: gitleaks
 
   secrets:
     runs-on: ubuntu-latest
