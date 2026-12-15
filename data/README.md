@@ -31,3 +31,22 @@
 | `processed/` | 정리한 중간 결과 | 이 레포의 쿼리 · 노트북으로 생성 | - |
 
 `raw/`, `processed/`와 데이터 파일(csv, xlsx, parquet)은 `.gitignore`로 커밋에서 제외됨.
+
+## 로컬 DB 실행
+
+필요 사항: Docker Desktop
+
+1. 접속 정보 파일을 만들고 비밀번호를 변경
+    `Copy-Item .env.example .env`
+2. DB 실행
+    `docker compose up -d`
+3. 상태 확인. STATUS에 healthy가 보이면 준비 완료
+    `docker ps`
+4. 접속 확인.
+    `docker exec -it credit-loss-db psql -U manager -d credit_loss -c "select version();"`
+
+- DBeaver나 Python에서는 localhost:5432, 사용자와 DB 이름은 .env 값으로 접속
+- Docker 종료: `docker compose down`. 적재한 테이블은 pgdata 볼륨에 남음
+- 가상화 종료: `wsl --shutdown`
+- 테이블까지 지우고 처음부터: `docker compose down -v`
+- `raw/` 폴더는 컨테이너 안 `/data/raw`에 읽기 전용으로 연결됨. csv 적재(`COPY`)에 사용

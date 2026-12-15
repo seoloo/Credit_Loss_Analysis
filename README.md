@@ -114,10 +114,8 @@ Credit_Loss_Analysis/
 
 ## 작업 방식
 
-1인 프로젝트지만 회사 협업과 같은 방식으로 진행합니다.
-
-- **단계는 마일스톤, 할 일은 이슈:** 기획안의 단계 하나가 마일스톤 하나이고, 정해야 할 것은 `decision` 이슈로 관리합니다
-- **모든 변경은 PR로:** 이슈마다 브랜치를 만들고, PR 템플릿의 체크리스트(시점 점검, 가설 고정, 기록)를 확인한 뒤 병합합니다
+- **단계는 마일스톤으로:** 기획안의 단계 하나가 마일스톤 하나입니다
+- **커밋마다 자동 검사:** 커밋할 때 pre-commit이, 푸시하면 CI가 같은 검사(데이터 파일, 비밀값, SQL 문법)를 돌립니다
 - **결정은 기록으로:** 데이터 선택, 가정 값 같은 결정은 선택지와 이유, 감수한 것을 [의사결정 기록](docs/decisions)에 남깁니다
 - **가설은 결과 전에 고정:** [가설 문서](docs/hypotheses.md)를 분석 전에 커밋해 고정 시점을 git 기록으로 남깁니다
 
@@ -125,7 +123,7 @@ Credit_Loss_Analysis/
 
 ## 사용 기술
 
-SQL (PostgreSQL) · Python (pandas) · scipy · statsmodels · scikit-learn · LightGBM · matplotlib
+SQL (PostgreSQL) · Python (pandas) · scipy · statsmodels · scikit-learn · LightGBM · matplotlib · Tableau Public
 
 ## 데이터
 

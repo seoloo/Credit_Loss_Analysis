@@ -4,8 +4,6 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
-      - id: no-commit-to-branch      # main에 직접 커밋 금지. 브랜치에서 작업하고 PR로 병합
-        args: [--branch, main]
       - id: check-added-large-files  # 2MB가 넘는 파일 차단
         args: [--maxkb=2048]
       - id: detect-private-key

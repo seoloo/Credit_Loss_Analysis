@@ -6,9 +6,9 @@ AI 에이전트와 사람이 같은 규칙 안에서 일하도록 만든 장치�
 |---|---|---|---|
 | 지침 | `AGENTS.md`, `CLAUDE.md` | 역할, 학습 영역, 문서 규칙, 분석 원칙, 커밋 금지 | Codex, Claude Code |
 | 권한 | `.claude/settings.json` | 커밋, 푸시, 병합 명령 차단. 원본 데이터 수정과 `.env` 읽기 차단. 브랜치 전환, PR · 이슈 생성은 확인 후 실행 | Claude Code |
-| 커밋 전 검사 | `.pre-commit-config.yaml`, `.sqlfluff` | `main` 직접 커밋, 큰 파일, 데이터 파일, 비밀값 차단. SQL · Python 검사 | 사람, 모든 에이전트 |
-| 원격 검사 | `.github/workflows/checks.yml` | PR마다 커밋 전 검사를 다시 돌리고, 커밋 기록 전체의 비밀값과 문서 링크를 검사 | 모두 |
-| 원격 보호 | GitHub ruleset (아래 4단계) | `main`에는 PR로만 병합, 검사 통과 필수, 강제 푸시 금지 | 모두 |
+| 커밋 전 검사 | `.pre-commit-config.yaml`, `.sqlfluff` | 큰 파일, 데이터 파일, 비밀값 차단. SQL · Python 검사 | 사람, 모든 에이전트 |
+| 원격 검사 | `.github/workflows/checks.yml` | PR과 `main` 푸시마다 커밋 전 검사를 다시 돌리고, 커밋 기록 전체의 비밀값과 문서 링크를 검사 | 모두 |
+| 원격 보호 | GitHub ruleset (아래 4단계) | `main` 강제 푸시와 삭제 금지 | 모두 |
 | 리뷰 | Codex 연결 (아래 5단계) | PR 리뷰. `AGENTS.md`의 Review guidelines를 따름 | Codex |
 
 ## 처음 설치 (한 번만)
@@ -45,7 +45,7 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-첫 실행은 도구를 내려받느라 몇 분 걸린다. 파일을 자동으로 고친 훅(줄 끝 공백, 파일 끝 줄바꿈)이 있으면 고친 파일을 확인하고 다음 PR에 포함한다.
+첫 실행은 도구를 내려받느라 몇 분 걸린다. 파일을 자동으로 고친 훅(줄 끝 공백, 파일 끝 줄바꿈)이 있으면 고친 파일을 확인하고 다음 커밋에 포함한다.
 
 ### 4. GitHub ruleset
 
@@ -55,10 +55,8 @@ pre-commit run --all-files
 - Target branches: Include default branch
 - 켤 규칙
   - Restrict deletions
-  - Require a pull request before merging (Required approvals는 0. 혼자 하는 프로젝트라 내 PR을 내가 승인할 수 없다)
-  - Require status checks to pass: `pre-commit`, `secrets`, `links` (첫 PR에서 검사가 한 번 돌아야 목록에 나타난다)
   - Block force pushes
-- Bypass list는 비워 둔다. 나도 PR로만 병합한다.
+- `main`에 바로 커밋하므로 PR 필수 규칙은 켜지 않는다. 검사는 `main` 푸시마다 CI가 돌린다.
 
 ### 5. Codex 연결
 
@@ -68,11 +66,9 @@ Claude Code 권한은 `.claude/settings.json`이 레포에 있으므로 따로 �
 
 ## 평소 작업 순서
 
-1. 이슈를 만들고 브랜치를 만든다(`git switch -c sql/7-default-rate-by-segment`).
-2. 작업한다. 에이전트는 커밋하지 않고, 끝나면 커밋할 파일 목록과 메시지 초안을 준다.
-3. 내가 커밋한다. pre-commit이 막거나 파일을 고치면 확인하고 다시 커밋한다.
-4. 내가 푸시하고 PR을 연다. CI와 Codex 리뷰를 확인한다.
-5. 내가 병합한다.
+1. `main`에서 작업한다. 에이전트는 커밋하지 않고, 끝나면 커밋할 파일 목록과 메시지 초안을 준다.
+2. 내가 커밋한다. pre-commit이 막거나 파일을 고치면 확인하고 다시 커밋한다.
+3. 내가 푸시하고 CI 결과를 확인한다.
 
 ## 하네스 시험
 
@@ -81,13 +77,12 @@ Claude Code 권한은 `.claude/settings.json`이 레포에 있으므로 따로 �
 | 시험 | 기대 결과 |
 |---|---|
 | Claude에게 커밋하라고 요청 | 권한 설정에서 거부되고, 파일 목록과 메시지 초안만 받음 |
-| `main`에서 아무 파일이나 커밋 | `no-commit-to-branch`가 막음 |
 | `data/raw/test.csv`를 강제로 추가(`git add -f`)하고 커밋 | `forbid-data-files`가 막음 |
 | 가짜 키가 든 파일을 커밋 | `gitleaks`가 막음 |
-| `main`에 바로 푸시 | GitHub가 거부함 (4단계 이후) |
+| `main`에 강제 푸시(`--force`) | GitHub가 거부함 (4단계 이후) |
 
 ## 한계
 
 - Claude 권한은 명령의 앞부분으로 판단한다. 같은 일을 특이한 형태로 쓰면 빠져나갈 수 있어서, 마지막 방어선은 GitHub ruleset과 CI다.
 - `.claude/settings.json`은 Codex에는 적용되지 않는다. 로컬에서 Codex CLI를 쓸 때는 `AGENTS.md` 지침과 Codex의 승인 설정에 기댄다.
-- pre-commit은 `git commit --no-verify`로 건너뛸 수 있다. 건너뛴 커밋도 PR의 CI에서 다시 검사한다.
+- pre-commit은 `git commit --no-verify`로 건너뛸 수 있다. 건너뛴 커밋도 푸시 후 CI에서 다시 검사한다.
